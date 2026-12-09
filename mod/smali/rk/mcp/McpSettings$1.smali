@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 90
+    .line 107
     iput-object p1, p0, Lrk/mcp/McpSettings$1;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lrk/mcp/McpSettings$1;->val$panel:Landroid/view/View;
@@ -55,14 +55,14 @@
 .method public run()V
     .registers 5
 
-    .line 92
+    .line 109
     iget-object v0, p0, Lrk/mcp/McpSettings$1;->val$app:Landroid/content/Context;
 
     invoke-static {v0}, Lrk/mcp/McpSettings;->enabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 93
+    .line 110
     iget-object v1, p0, Lrk/mcp/McpSettings$1;->val$panel:Landroid/view/View;
 
     if-eqz v0, :cond_c
@@ -77,7 +77,7 @@
     :goto_e
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 94
+    .line 111
     iget-object v1, p0, Lrk/mcp/McpSettings$1;->val$token:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1c
@@ -96,18 +96,18 @@
     :goto_1e
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 95
+    .line 112
     if-nez v0, :cond_24
 
     return-void
 
-    .line 96
+    .line 113
     :cond_24
     invoke-static {}, Lrk/mcp/McpHttpServer;->error()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 97
+    .line 114
     invoke-static {}, Lrk/mcp/McpHttpServer;->running()Z
 
     move-result v1
@@ -116,13 +116,13 @@
 
     iget-object v0, p0, Lrk/mcp/McpSettings$1;->val$status:Landroid/widget/TextView;
 
-    const-string v1, "\u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442: 127.0.0.1:47822. \u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0430 \u044d\u0442\u043e\u043c \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435."
+    const-string v1, "\u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0432 \u0444\u043e\u043d\u0435: 127.0.0.1:47822. \u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0430 \u044d\u0442\u043e\u043c \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435."
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_58
 
-    .line 98
+    .line 115
     :cond_36
     if-eqz v0, :cond_51
 
@@ -150,7 +150,7 @@
 
     goto :goto_58
 
-    .line 99
+    .line 116
     :cond_51
     iget-object v0, p0, Lrk/mcp/McpSettings$1;->val$status:Landroid/widget/TextView;
 
@@ -158,7 +158,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 100
+    .line 117
     :goto_58
     return-void
 .end method

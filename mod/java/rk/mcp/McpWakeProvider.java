@@ -7,9 +7,11 @@ import android.database.MatrixCursor;
 import android.net.Uri;
 
 /**
- * Wakes the MCP server. The server lives inside the RK Note process and shows no notification; when Android has
- * stopped that process, the assistant (devx) asks this provider something, the system starts the process again and
- * the server comes back up (if the switch is on). It holds no data and answers every question with an empty table.
+ * Wakes the MCP server. When Android has stopped the RK Note process, the assistant (devx) asks this provider
+ * something, the system starts the process again and {@link McpSettings#resume} brings the foreground service and the
+ * server back up (if the switch is on). Android may refuse a background service start here; then the server runs in the
+ * plain process for this call and the service is picked up the next time the app is opened. It holds no data and
+ * answers every question with an empty table.
  */
 public final class McpWakeProvider extends ContentProvider {
     @Override public boolean onCreate() {

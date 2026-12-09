@@ -170,12 +170,26 @@ def patch_smali(path):
     return True
 
 
+SERVICE = '''<service android:name="rk.mcp.McpService" android:exported="false" android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local MCP server for the devx assistant on this phone; it answers only on 127.0.0.1 and only with the token shown in the settings."/>
+        </service>
+        '''
+
+PERMISSION = '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>\n    '
+
+
 def patch_manifest(path):
     s = path.read_text(encoding="utf-8")
     old = s
-    # The first version ran the server in a foreground service with a permanent notification; that is gone.
-    s = re.sub(r'\s*<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"\s*/>', "", s)
-    s = re.sub(r'\s*<service [^>]*rk\.mcp\.McpService">.*?</service>', "", s, flags=re.S)
+    # Android 14+ wants the permission next to the service that declares the specialUse type.
+    if "FOREGROUND_SERVICE_SPECIAL_USE" not in s:
+        anchor = '<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>'
+        if anchor in s:
+            s = s.replace(anchor, anchor + "\n    " + PERMISSION.rstrip("\n"), 1)
+        else:
+            s = s.replace("<application", PERMISSION + "<application", 1)
     if "rk.mcp.McpPairActivity" not in s:
         activity = ('<activity android:name="rk.mcp.McpPairActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" '
                     'android:theme="@android:style/Theme.Translucent.NoTitleBar"/>\n        ')
@@ -183,6 +197,8 @@ def patch_manifest(path):
     if "rk.mcp.McpWakeProvider" not in s:
         provider = '<provider android:name="rk.mcp.McpWakeProvider" android:authorities="ru.eljur.region.rkmcp" android:exported="true"/>\n        '
         s = s.replace("</application>", provider + "</application>", 1)
+    if "rk.mcp.McpService" not in s:
+        s = s.replace("</application>", SERVICE + "</application>", 1)
     if s != old:
         path.write_text(s, encoding="utf-8")
     return s != old

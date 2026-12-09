@@ -27,6 +27,7 @@ public final class McpPairActivity extends Activity {
             .setPositiveButton("Разрешить", new DialogInterface.OnClickListener() {
                 @Override public void onClick(DialogInterface d, int which) {
                     McpSettings.setEnabled(McpPairActivity.this, true);
+                    McpSettings.askNotifications(McpPairActivity.this);
                     Intent result = new Intent().putExtra("token", McpSettings.token(McpPairActivity.this)).putExtra("url", "http://127.0.0.1:" + McpSettings.PORT + "/mcp");
                     setResult(RESULT_OK, result);
                     finish();

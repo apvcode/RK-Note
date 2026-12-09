@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 126
+    .line 144
     iput-object p1, p0, Lrk/mcp/McpSettings$4;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lrk/mcp/McpSettings$4;->val$refresh:Ljava/lang/Runnable;
@@ -47,17 +47,17 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 128
+    .line 146
     iget-object p1, p0, Lrk/mcp/McpSettings$4;->val$app:Landroid/content/Context;
 
     invoke-static {p1}, Lrk/mcp/McpSettings;->regenerate(Landroid/content/Context;)Ljava/lang/String;
 
-    .line 129
+    .line 147
     iget-object p1, p0, Lrk/mcp/McpSettings$4;->val$refresh:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 130
+    .line 148
     iget-object p1, p0, Lrk/mcp/McpSettings$4;->val$app:Landroid/content/Context;
 
     const-string v0, "\u041d\u043e\u0432\u044b\u0439 \u0442\u043e\u043a\u0435\u043d. \u0412 devx \u0432\u0441\u0442\u0430\u0432\u044c \u0435\u0433\u043e \u0437\u0430\u043d\u043e\u0432\u043e"
@@ -70,6 +70,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 131
+    .line 149
     return-void
 .end method

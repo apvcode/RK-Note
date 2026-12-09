@@ -66,10 +66,27 @@ public final class McpSettings {
         try { if (enabled(c)) start(c); } catch (Throwable ignored) { /* the app must never fail to start because of this */ }
     }
 
-    /** The server lives in this process (no service, so no notification); McpWakeProvider brings the process back for it. */
-    static void start(Context c) { McpHttpServer.start(c.getApplicationContext()); }
+    /**
+     * The server runs inside the foreground service, so Android does not freeze it when the app goes to the background.
+     * A plain process is frozen within seconds: the socket stays open but nothing answers, which looks like a timeout.
+     */
+    static void start(Context c) { McpService.ensure(c.getApplicationContext()); }
 
-    static void stop(Context c) { McpHttpServer.stop(); }
+    static void stop(Context c) { McpService.halt(c.getApplicationContext()); }
+
+    /**
+     * Android shows a foreground service's notification only with the notification permission (Android 13+). The service
+     * runs without it, but then the person cannot see or silence it, so ask once, when the switch is turned on.
+     */
+    static void askNotifications(Activity activity) {
+        try {
+            if (activity == null || Build.VERSION.SDK_INT < 33) return;
+            if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) return;
+            activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 47822);
+        } catch (Throwable e) {
+            android.util.Log.w("RKMcp", "Notification permission", e);
+        }
+    }
 
     /** Fills the "MCP server" block of the settings dialog (found by tags) and wires its switch and buttons. */
     public static void bind(Dialog dialog, Activity activity) {
@@ -94,7 +111,7 @@ public final class McpSettings {
                     token.setText(on ? token(app) : "");
                     if (!on) return;
                     String err = McpHttpServer.error();
-                    if (McpHttpServer.running()) status.setText("Работает: 127.0.0.1:" + PORT + ". Доступен только на этом телефоне.");
+                    if (McpHttpServer.running()) status.setText("Работает в фоне: 127.0.0.1:" + PORT + ". Доступен только на этом телефоне.");
                     else if (err != null) status.setText("Не запустился: " + err);
                     else status.setText("Запускается…");
                 }
@@ -105,6 +122,7 @@ public final class McpSettings {
                 @Override public void onCheckedChanged(CompoundButton b, boolean on) {
                     if (on == enabled(app)) return;
                     setEnabled(app, on);
+                    if (on) askNotifications(host);
                     refresh.run();
                     ui.postDelayed(refresh, 600);
                     ui.postDelayed(refresh, 1800);

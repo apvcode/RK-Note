@@ -54,6 +54,11 @@
     invoke-static {p1, p2}, Lrk/mcp/McpSettings;->setEnabled(Landroid/content/Context;Z)V
 
     .line 30
+    iget-object p1, p0, Lrk/mcp/McpPairActivity$3;->this$0:Lrk/mcp/McpPairActivity;
+
+    invoke-static {p1}, Lrk/mcp/McpSettings;->askNotifications(Landroid/app/Activity;)V
+
+    .line 31
     new-instance p1, Landroid/content/Intent;
 
     invoke-direct {p1}, Landroid/content/Intent;-><init>()V
@@ -78,18 +83,18 @@
 
     move-result-object p1
 
-    .line 31
+    .line 32
     iget-object p2, p0, Lrk/mcp/McpPairActivity$3;->this$0:Lrk/mcp/McpPairActivity;
 
     const/4 v0, -0x1
 
     invoke-virtual {p2, v0, p1}, Lrk/mcp/McpPairActivity;->setResult(ILandroid/content/Intent;)V
 
-    .line 32
+    .line 33
     iget-object p1, p0, Lrk/mcp/McpPairActivity$3;->this$0:Lrk/mcp/McpPairActivity;
 
     invoke-virtual {p1}, Lrk/mcp/McpPairActivity;->finish()V
 
-    .line 33
+    .line 34
     return-void
 .end method

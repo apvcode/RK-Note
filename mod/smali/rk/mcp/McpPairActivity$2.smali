@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 35
+    .line 36
     iput-object p1, p0, Lrk/mcp/McpPairActivity$2;->this$0:Lrk/mcp/McpPairActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 36
+    .line 37
     iget-object p1, p0, Lrk/mcp/McpPairActivity$2;->this$0:Lrk/mcp/McpPairActivity;
 
     const/4 p2, 0x0

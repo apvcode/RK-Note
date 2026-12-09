@@ -170,6 +170,23 @@ public final class McpHostTest {
         http("POST", "Bearer " + token, "https://evil.example", "{}"); check(status == 403, "request from a web page: 403");
         http("GET", "Bearer " + token, null, null); check(status == 405, "GET: 405");
 
+        // Connections that stop in the middle of the request must not lock the server for everyone else: before, four of
+        // them filled the whole pool and every other call waited for the socket timeout.
+        java.util.List<java.net.Socket> halfSent = new java.util.ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            java.net.Socket s = new java.net.Socket();
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", McpSettings.PORT), 4000);
+            s.getOutputStream().write(("POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:" + McpSettings.PORT + "\r\nContent-Length: 100\r\n\r\n{\"jsonrpc\":\"2.0\"").getBytes("UTF-8"));
+            s.getOutputStream().flush();
+            halfSent.add(s);
+        }
+        long began = System.currentTimeMillis();
+        http("POST", "Bearer " + token, null, "{\"jsonrpc\":\"2.0\",\"id\":999,\"method\":\"ping\"}");
+        long took = System.currentTimeMillis() - began;
+        check(status == 200, "a call next to four half-sent requests still answers");
+        check(took < 2000, "and answers quickly (" + took + " ms)");
+        for (java.net.Socket s : halfSent) s.close();
+
         // Protocol.
         JSONObject init = rpc("initialize", new JSONObject().put("protocolVersion", "2025-06-18").put("capabilities", new JSONObject())).getJSONObject("result");
         check(init.getString("protocolVersion").equals("2025-06-18") && init.getJSONObject("serverInfo").getString("title").equals("RK Note"), "initialize");

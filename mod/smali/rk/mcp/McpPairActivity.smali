@@ -86,7 +86,7 @@
 
     invoke-direct {v0, p0}, Lrk/mcp/McpPairActivity$2;-><init>(Lrk/mcp/McpPairActivity;)V
 
-    .line 35
+    .line 36
     const-string v1, "\u041d\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0442\u044c"
 
     invoke-virtual {p1, v1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -97,19 +97,19 @@
 
     invoke-direct {v0, p0}, Lrk/mcp/McpPairActivity$1;-><init>(Lrk/mcp/McpPairActivity;)V
 
-    .line 38
+    .line 39
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 41
+    .line 42
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object p1
 
-    .line 42
+    .line 43
     invoke-virtual {p1}, Landroid/app/AlertDialog;->show()V
 
-    .line 43
+    .line 44
     return-void
 .end method

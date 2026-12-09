@@ -28,6 +28,10 @@ final class McpHttpServer {
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private static final String[] PROTOCOLS = {"2025-06-18", "2025-03-26", "2024-11-05"};
     private static final int MAX_BODY = 256 * 1024;
+    /** Milliseconds a client gets to send the request line and the headers. */
+    private static final int HEADER_TIMEOUT = 4000;
+    /** Milliseconds a client gets to send the body after the headers (the request itself is already in memory). */
+    private static final int BODY_TIMEOUT = 8000;
 
     private static ServerSocket socket;
     private static ExecutorService pool;
@@ -47,7 +51,9 @@ final class McpHttpServer {
             s.bind(new InetSocketAddress(InetAddress.getByAddress(new byte[]{127, 0, 0, 1}), McpSettings.PORT), 8);
             socket = s;
             error = null;
-            pool = Executors.newFixedThreadPool(4, new ThreadFactory() {
+            // A connection that sent half a request holds a thread until its timeout. An assistant that retries keeps
+            // sending them, so the pool must be wider than the number of calls it makes at once.
+            pool = Executors.newFixedThreadPool(8, new ThreadFactory() {
                 @Override public Thread newThread(Runnable r) {
                     Thread t = new Thread(r, "rk-mcp");
                     t.setDaemon(true);
@@ -87,7 +93,8 @@ final class McpHttpServer {
 
     private static void serve(Context app, Socket c) {
         try {
-            c.setSoTimeout(10000);
+            // The request line and headers are short: a client that is slow there is not worth a thread for long.
+            c.setSoTimeout(HEADER_TIMEOUT);
             InputStream in = c.getInputStream();
             String line = readLine(in);
             if (line == null) return;
@@ -102,6 +109,7 @@ final class McpHttpServer {
                 int at = h.indexOf(':');
                 if (at > 0) headers.put(h.substring(0, at).trim().toLowerCase(Locale.ROOT), h.substring(at + 1).trim());
             }
+            c.setSoTimeout(BODY_TIMEOUT);
             int length = 0;
             if (headers.containsKey("content-length")) {
                 try { length = Integer.parseInt(headers.get("content-length")); } catch (NumberFormatException e) { reply(c, 400, null, "Bad length"); return; }
@@ -132,8 +140,14 @@ final class McpHttpServer {
             String answer = handle(app, new String(body, UTF8));
             if (answer == null) reply(c, 202, null, "");
             else reply(c, 200, "Content-Type: application/json; charset=utf-8", answer);
+        } catch (java.net.SocketTimeoutException e) {
+            // The client stopped in the middle of the request: say so instead of dropping the connection without a word.
+            try { reply(c, 408, null, "The request was not sent in time."); } catch (IOException ignored) {}
         } catch (Throwable e) {
             android.util.Log.w("RKMcp", "request", e);
+            // An Error (a class missing on this phone, no memory) used to close the socket silently, which the client sees
+            // as a timeout. Answer something it can show instead.
+            try { reply(c, 500, null, "RK Note could not answer: " + e.getClass().getSimpleName()); } catch (Throwable ignored) {}
         } finally {
             close(c);
         }
@@ -161,6 +175,7 @@ final class McpHttpServer {
             case 403: reason = "Forbidden"; break;
             case 404: reason = "Not Found"; break;
             case 405: reason = "Method Not Allowed"; break;
+            case 408: reason = "Request Timeout"; break;
             case 411: reason = "Length Required"; break;
             case 413: reason = "Payload Too Large"; break;
             case 503: reason = "Service Unavailable"; break;

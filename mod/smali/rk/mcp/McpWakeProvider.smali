@@ -7,7 +7,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 14
+    .line 16
     invoke-direct {p0}, Landroid/content/ContentProvider;-><init>()V
 
     return-void
@@ -18,7 +18,7 @@
 .method public delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
     .registers 4
 
-    .line 26
+    .line 28
     const/4 p1, 0x0
 
     return p1
@@ -27,7 +27,7 @@
 .method public getType(Landroid/net/Uri;)Ljava/lang/String;
     .registers 2
 
-    .line 24
+    .line 26
     const/4 p1, 0x0
 
     return-object p1
@@ -36,7 +36,7 @@
 .method public insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
     .registers 3
 
-    .line 25
+    .line 27
     const/4 p1, 0x0
 
     return-object p1
@@ -45,7 +45,7 @@
 .method public onCreate()Z
     .registers 2
 
-    .line 16
+    .line 18
     invoke-virtual {p0}, Lrk/mcp/McpWakeProvider;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -58,7 +58,7 @@
 
     invoke-static {v0}, Lrk/mcp/McpSettings;->resume(Landroid/content/Context;)V
 
-    .line 17
+    .line 19
     :cond_d
     const/4 v0, 0x1
 
@@ -68,7 +68,7 @@
 .method public query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
     .registers 6
 
-    .line 21
+    .line 23
     new-instance p1, Landroid/database/MatrixCursor;
 
     const-string p2, "running"
@@ -85,7 +85,7 @@
 .method public update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
     .registers 5
 
-    .line 27
+    .line 29
     const/4 p1, 0x0
 
     return p1

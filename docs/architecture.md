@@ -43,7 +43,7 @@ The mod never republishes the base app. It ships its own classes and resources p
 | `MarkBadgeHelper` | Mark badges and styling |
 | `NetworkMonitor` | UI reaction to connectivity changes |
 | `OfflineManager` | Reuse of available local state while offline |
-| `rk.mcp.*` | Optional local MCP server for the devx assistant; see [MCP server](mcp.md) |
+| `rk.mcp.*` | Optional local MCP server for the devx assistant, kept alive by a foreground service with a silent notification; see [MCP server](mcp.md) |
 
 The schedule system is implemented in plain Java in `mod/java/rk/schedule` (`ScheduleResolver`, `ScheduleStore`, `ScheduleBridge`, `ScheduleEditor`, `DiaryContext`) and compiled to Smali by `scripts/build-schedule.sh`. See [bell schedule v2](schedule.md) and [diary owner isolation](diary-isolation.md).
 

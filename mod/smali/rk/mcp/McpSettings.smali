@@ -19,10 +19,73 @@
     return-void
 .end method
 
-.method public static bind(Landroid/app/Dialog;Landroid/app/Activity;)V
-    .registers 9
+.method static askNotifications(Landroid/app/Activity;)V
+    .registers 4
 
-    .line 77
+    .line 83
+    const-string v0, "android.permission.POST_NOTIFICATIONS"
+
+    if-eqz p0, :cond_26
+
+    :try_start_4
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x21
+
+    if-ge v1, v2, :cond_b
+
+    goto :goto_26
+
+    .line 84
+    :cond_b
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v1
+
+    if-nez v1, :cond_12
+
+    return-void
+
+    .line 85
+    :cond_12
+    filled-new-array {v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const v1, 0xbace
+
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
+    :try_end_1c
+    .catchall {:try_start_4 .. :try_end_1c} :catchall_1d
+
+    .line 88
+    goto :goto_25
+
+    .line 86
+    :catchall_1d
+    move-exception p0
+
+    .line 87
+    const-string v0, "RKMcp"
+
+    const-string v1, "Notification permission"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 89
+    :goto_25
+    return-void
+
+    .line 83
+    :cond_26
+    :goto_26
+    return-void
+.end method
+
+.method public static bind(Landroid/app/Dialog;Landroid/app/Activity;)V
+    .registers 10
+
+    .line 94
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -32,7 +95,7 @@
 
     return-void
 
-    .line 78
+    .line 95
     :cond_7
     invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -42,21 +105,21 @@
 
     move-result-object p0
 
-    .line 79
+    .line 96
     const-string v0, "rk_mcp_switch"
 
     invoke-virtual {p0, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 80
+    .line 97
     const-string v1, "rk_mcp_panel"
 
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 81
+    .line 98
     const-string v2, "rk_mcp_token"
 
     invoke-virtual {p0, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -65,7 +128,7 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    .line 82
+    .line 99
     const-string v3, "rk_mcp_status"
 
     invoke-virtual {p0, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -74,21 +137,21 @@
 
     check-cast v3, Landroid/widget/TextView;
 
-    .line 83
+    .line 100
     const-string v4, "rk_mcp_copy"
 
     invoke-virtual {p0, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v4
 
-    .line 84
+    .line 101
     const-string v5, "rk_mcp_renew"
 
     invoke-virtual {p0, v5}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object p0
 
-    .line 85
+    .line 102
     instance-of v5, v0, Landroid/widget/CompoundButton;
 
     if-eqz v5, :cond_7e
@@ -101,91 +164,91 @@
 
     goto :goto_7e
 
-    .line 86
+    .line 103
     :cond_42
     invoke-virtual {p1}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
-    move-result-object p1
+    move-result-object v5
 
-    .line 87
+    .line 104
     nop
 
-    .line 88
+    .line 105
     check-cast v0, Landroid/widget/CompoundButton;
 
-    .line 89
-    new-instance v5, Landroid/os/Handler;
+    .line 106
+    new-instance v6, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
-    move-result-object v6
+    move-result-object v7
 
-    invoke-direct {v5, v6}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    invoke-direct {v6, v7}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 90
-    new-instance v6, Lrk/mcp/McpSettings$1;
+    .line 107
+    new-instance v7, Lrk/mcp/McpSettings$1;
 
-    invoke-direct {v6, p1, v1, v2, v3}, Lrk/mcp/McpSettings$1;-><init>(Landroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;)V
+    invoke-direct {v7, v5, v1, v2, v3}, Lrk/mcp/McpSettings$1;-><init>(Landroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;)V
 
-    .line 102
-    invoke-static {p1}, Lrk/mcp/McpSettings;->enabled(Landroid/content/Context;)Z
+    .line 119
+    invoke-static {v5}, Lrk/mcp/McpSettings;->enabled(Landroid/content/Context;)Z
 
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/CompoundButton;->setChecked(Z)V
 
-    .line 103
-    invoke-interface {v6}, Ljava/lang/Runnable;->run()V
+    .line 120
+    invoke-interface {v7}, Ljava/lang/Runnable;->run()V
 
-    .line 104
+    .line 121
     new-instance v1, Lrk/mcp/McpSettings$2;
 
-    invoke-direct {v1, p1, v6, v5}, Lrk/mcp/McpSettings$2;-><init>(Landroid/content/Context;Ljava/lang/Runnable;Landroid/os/Handler;)V
+    invoke-direct {v1, v5, p1, v7, v6}, Lrk/mcp/McpSettings$2;-><init>(Landroid/content/Context;Landroid/app/Activity;Ljava/lang/Runnable;Landroid/os/Handler;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/CompoundButton;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 
-    .line 113
+    .line 131
     if-eqz v4, :cond_73
 
-    new-instance v0, Lrk/mcp/McpSettings$3;
+    new-instance p1, Lrk/mcp/McpSettings$3;
 
-    invoke-direct {v0, p1}, Lrk/mcp/McpSettings$3;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, v5}, Lrk/mcp/McpSettings$3;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v4, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v4, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 126
+    .line 144
     :cond_73
     if-eqz p0, :cond_7d
 
-    new-instance v0, Lrk/mcp/McpSettings$4;
+    new-instance p1, Lrk/mcp/McpSettings$4;
 
-    invoke-direct {v0, p1, v6}, Lrk/mcp/McpSettings$4;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
+    invoke-direct {p1, v5, v7}, Lrk/mcp/McpSettings$4;-><init>(Landroid/content/Context;Ljava/lang/Runnable;)V
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {p0, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     :try_end_7d
     .catchall {:try_start_0 .. :try_end_7d} :catchall_7f
 
-    .line 135
+    .line 153
     :cond_7d
     goto :goto_87
 
-    .line 85
+    .line 102
     :cond_7e
     :goto_7e
     return-void
 
-    .line 133
+    .line 151
     :catchall_7f
     move-exception p0
 
-    .line 134
+    .line 152
     const-string p1, "RKMcp"
 
     const-string v0, "Settings block"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 136
+    .line 154
     :goto_87
     return-void
 .end method
@@ -404,12 +467,12 @@
 .method static start(Landroid/content/Context;)V
     .registers 1
 
-    .line 70
+    .line 73
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p0
 
-    invoke-static {p0}, Lrk/mcp/McpHttpServer;->start(Landroid/content/Context;)V
+    invoke-static {p0}, Lrk/mcp/McpService;->ensure(Landroid/content/Context;)V
 
     return-void
 .end method
@@ -417,8 +480,12 @@
 .method static stop(Landroid/content/Context;)V
     .registers 1
 
-    .line 72
-    invoke-static {}, Lrk/mcp/McpHttpServer;->stop()V
+    .line 75
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lrk/mcp/McpService;->halt(Landroid/content/Context;)V
 
     return-void
 .end method

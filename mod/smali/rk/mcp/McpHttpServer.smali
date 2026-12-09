@@ -4,6 +4,10 @@
 
 
 # static fields
+.field private static final BODY_TIMEOUT:I = 0x1f40
+
+.field private static final HEADER_TIMEOUT:I = 0xfa0
+
 .field private static final MAX_BODY:I = 0x40000
 
 .field private static final PROTOCOLS:[Ljava/lang/String;
@@ -49,7 +53,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 36
+    .line 40
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -85,7 +89,7 @@
 .method private static close(Ljava/net/Socket;)V
     .registers 1
 
-    .line 180
+    .line 195
     :try_start_0
     invoke-virtual {p0}, Ljava/net/Socket;->close()V
     :try_end_3
@@ -103,7 +107,7 @@
 .method static error()Ljava/lang/String;
     .registers 1
 
-    .line 40
+    .line 44
     sget-object v0, Lrk/mcp/McpHttpServer;->error:Ljava/lang/String;
 
     return-object v0
@@ -117,7 +121,7 @@
         }
     .end annotation
 
-    .line 224
+    .line 239
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -173,7 +177,7 @@
         }
     .end annotation
 
-    .line 187
+    .line 202
     const-string v0, "protocolVersion"
 
     :try_start_2
@@ -183,14 +187,14 @@
     :try_end_7
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_7} :catch_14b
 
-    .line 188
+    .line 203
     const-string p1, "method"
 
     invoke-virtual {v1, p1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 189
+    .line 204
     const-string v2, "id"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -203,27 +207,27 @@
 
     return-object p0
 
-    .line 190
+    .line 205
     :cond_17
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
-    .line 191
+    .line 206
     const-string v4, "params"
 
     invoke-virtual {v1, v4}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v1
 
-    .line 192
+    .line 207
     if-nez v1, :cond_28
 
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 195
+    .line 210
     :cond_28
     :try_start_28
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -301,13 +305,13 @@
 
     packed-switch v4, :pswitch_data_16a
 
-    .line 214
+    .line 229
     :try_start_61
     new-instance p0, Ljava/lang/StringBuilder;
 
     goto/16 :goto_113
 
-    .line 210
+    .line 225
     :pswitch_65
     const-string v0, "arguments"
 
@@ -315,7 +319,7 @@
 
     move-result-object v0
 
-    .line 211
+    .line 226
     invoke-virtual {v1, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -331,10 +335,10 @@
 
     move-result-object p0
 
-    .line 212
+    .line 227
     goto/16 :goto_f7
 
-    .line 208
+    .line 223
     :pswitch_7c
     new-instance p0, Lorg/json/JSONObject;
 
@@ -350,7 +354,7 @@
 
     goto :goto_f7
 
-    .line 207
+    .line 222
     :pswitch_8a
     new-instance p0, Lorg/json/JSONObject;
 
@@ -358,18 +362,18 @@
 
     goto :goto_f7
 
-    .line 197
+    .line 212
     :pswitch_90
     invoke-virtual {v1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 198
+    .line 213
     sget-object v1, Lrk/mcp/McpHttpServer;->PROTOCOLS:[Ljava/lang/String;
 
     aget-object v1, v1, v5
 
-    .line 199
+    .line 214
     sget-object v4, Lrk/mcp/McpHttpServer;->PROTOCOLS:[Ljava/lang/String;
 
     array-length v8, v4
@@ -394,13 +398,13 @@
 
     goto :goto_9c
 
-    .line 200
+    .line 215
     :cond_aa
     new-instance p0, Lorg/json/JSONObject;
 
     invoke-direct {p0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 201
+    .line 216
     invoke-virtual {p0, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object p0
@@ -417,7 +421,7 @@
 
     const-string v8, "listChanged"
 
-    .line 202
+    .line 217
     invoke-virtual {v4, v8, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
     move-result-object v4
@@ -438,7 +442,7 @@
 
     const-string v4, "rk-note"
 
-    .line 203
+    .line 218
     invoke-virtual {v1, v6, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object v1
@@ -467,15 +471,15 @@
 
     const-string v1, "RK Note is the school diary (Eljur) on this phone. Tools read the lesson schedule with bell times, homework, marks and the student\'s own homework notes. Diary days appear only after the diary has been opened in RK Note for that week."
 
-    .line 204
+    .line 219
     invoke-virtual {p0, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object p0
 
-    .line 205
+    .line 220
     nop
 
-    .line 216
+    .line 231
     :goto_f7
     new-instance v0, Lorg/json/JSONObject;
 
@@ -505,7 +509,7 @@
 
     return-object p0
 
-    .line 214
+    .line 229
     :goto_113
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
@@ -533,16 +537,16 @@
 
     return-object p0
 
-    .line 217
+    .line 232
     :catch_12b
     move-exception p0
 
-    .line 218
+    .line 233
     const-string v0, "RKMcp"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 219
+    .line 234
     invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object p1
@@ -573,7 +577,7 @@
 
     return-object p0
 
-    .line 187
+    .line 202
     :catch_14b
     move-exception p0
 
@@ -616,12 +620,12 @@
         }
     .end annotation
 
-    .line 143
+    .line 157
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 145
+    .line 159
     :goto_5
     invoke-virtual {p0}, Ljava/io/InputStream;->read()I
 
@@ -629,14 +633,14 @@
 
     if-ltz v1, :cond_28
 
-    .line 146
+    .line 160
     const/16 v2, 0xa
 
     if-ne v1, v2, :cond_10
 
     goto :goto_28
 
-    .line 147
+    .line 161
     :cond_10
     const/16 v2, 0xd
 
@@ -644,7 +648,7 @@
 
     invoke-virtual {v0, v1}, Ljava/io/ByteArrayOutputStream;->write(I)V
 
-    .line 148
+    .line 162
     :cond_17
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->size()I
 
@@ -665,7 +669,7 @@
 
     throw p0
 
-    .line 150
+    .line 164
     :cond_28
     :goto_28
     if-gez v1, :cond_32
@@ -680,7 +684,7 @@
 
     return-object p0
 
-    .line 151
+    .line 165
     :cond_32
     new-instance p0, Ljava/lang/String;
 
@@ -703,91 +707,97 @@
         }
     .end annotation
 
-    .line 156
-    sparse-switch p1, :sswitch_data_84
+    .line 170
+    sparse-switch p1, :sswitch_data_88
 
-    .line 167
+    .line 182
     const-string v0, "Error"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 166
+    .line 181
     :sswitch_6
     const-string v0, "Service Unavailable"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 165
+    .line 180
     :sswitch_9
     const-string v0, "Payload Too Large"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 164
+    .line 179
     :sswitch_c
     const-string v0, "Length Required"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 163
+    .line 178
     :sswitch_f
+    const-string v0, "Request Timeout"
+
+    goto :goto_26
+
+    .line 177
+    :sswitch_12
     const-string v0, "Method Not Allowed"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 162
-    :sswitch_12
+    .line 176
+    :sswitch_15
     const-string v0, "Not Found"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 161
-    :sswitch_15
+    .line 175
+    :sswitch_18
     const-string v0, "Forbidden"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 160
-    :sswitch_18
+    .line 174
+    :sswitch_1b
     const-string v0, "Unauthorized"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 159
-    :sswitch_1b
+    .line 173
+    :sswitch_1e
     const-string v0, "Bad Request"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 158
-    :sswitch_1e
+    .line 172
+    :sswitch_21
     const-string v0, "Accepted"
 
-    goto :goto_23
+    goto :goto_26
 
-    .line 157
-    :sswitch_21
+    .line 171
+    :sswitch_24
     const-string v0, "OK"
 
-    .line 169
-    :goto_23
-    if-nez p3, :cond_29
+    .line 184
+    :goto_26
+    if-nez p3, :cond_2c
 
     const/4 p3, 0x0
 
     new-array p3, p3, [B
 
-    goto :goto_2f
+    goto :goto_32
 
-    :cond_29
+    :cond_2c
     sget-object v1, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
 
     invoke-virtual {p3, v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
     move-result-object p3
 
-    .line 170
-    :goto_2f
+    .line 185
+    :goto_32
     new-instance v1, Ljava/lang/StringBuilder;
 
     const-string v2, "HTTP/1.1 "
@@ -814,8 +824,8 @@
 
     move-result-object p1
 
-    .line 171
-    if-eqz p2, :cond_54
+    .line 186
+    if-eqz p2, :cond_57
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -823,21 +833,21 @@
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto :goto_5c
+    goto :goto_5f
 
-    .line 172
-    :cond_54
+    .line 187
+    :cond_57
     array-length p2, p3
 
-    if-lez p2, :cond_5c
+    if-lez p2, :cond_5f
 
     const-string p2, "Content-Type: text/plain; charset=utf-8\r\n"
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 173
-    :cond_5c
-    :goto_5c
+    .line 188
+    :cond_5f
+    :goto_5f
     const-string p2, "Content-Length: "
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -854,12 +864,12 @@
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 174
+    .line 189
     invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object p0
 
-    .line 175
+    .line 190
     invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -872,24 +882,27 @@
 
     invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
 
-    .line 176
+    .line 191
     invoke-virtual {p0, p3}, Ljava/io/OutputStream;->write([B)V
 
-    .line 177
+    .line 192
     invoke-virtual {p0}, Ljava/io/OutputStream;->flush()V
 
-    .line 178
+    .line 193
     return-void
 
-    :sswitch_data_84
+    nop
+
+    :sswitch_data_88
     .sparse-switch
-        0xc8 -> :sswitch_21
-        0xca -> :sswitch_1e
-        0x190 -> :sswitch_1b
-        0x191 -> :sswitch_18
-        0x193 -> :sswitch_15
-        0x194 -> :sswitch_12
-        0x195 -> :sswitch_f
+        0xc8 -> :sswitch_24
+        0xca -> :sswitch_21
+        0x190 -> :sswitch_1e
+        0x191 -> :sswitch_1b
+        0x193 -> :sswitch_18
+        0x194 -> :sswitch_15
+        0x195 -> :sswitch_12
+        0x198 -> :sswitch_f
         0x19b -> :sswitch_c
         0x19d -> :sswitch_9
         0x1f7 -> :sswitch_6
@@ -903,7 +916,7 @@
 
     monitor-enter v0
 
-    .line 38
+    .line 42
     :try_start_3
     sget-object v1, Lrk/mcp/McpHttpServer;->socket:Ljava/net/ServerSocket;
 
@@ -931,7 +944,7 @@
 
     return v1
 
-    .line 38
+    .line 42
     :catchall_14
     move-exception v1
 
@@ -946,84 +959,86 @@
 .method private static serve(Landroid/content/Context;Ljava/net/Socket;)V
     .registers 16
 
-    .line 90
+    .line 97
     const-string v0, "content-length"
 
-    const/16 v1, 0x2710
+    const/16 v1, 0xfa0
 
-    :try_start_4
+    const/4 v2, 0x0
+
+    :try_start_5
     invoke-virtual {p1, v1}, Ljava/net/Socket;->setSoTimeout(I)V
 
-    .line 91
+    .line 98
     invoke-virtual {p1}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v1
 
-    .line 92
+    .line 99
     invoke-static {v1}, Lrk/mcp/McpHttpServer;->readLine(Ljava/io/InputStream;)Ljava/lang/String;
 
-    move-result-object v2
-    :try_end_f
-    .catchall {:try_start_4 .. :try_end_f} :catchall_1a6
+    move-result-object v3
+    :try_end_10
+    .catch Ljava/net/SocketTimeoutException; {:try_start_5 .. :try_end_10} :catch_1d8
+    .catchall {:try_start_5 .. :try_end_10} :catchall_1ab
 
-    .line 93
-    if-nez v2, :cond_15
+    .line 100
+    if-nez v3, :cond_16
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 93
+    .line 100
     return-void
 
-    .line 94
-    :cond_15
-    :try_start_15
-    const-string v3, " "
+    .line 101
+    :cond_16
+    :try_start_16
+    const-string v4, " "
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    invoke-virtual {v3, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    .line 95
-    array-length v3, v2
+    .line 102
+    array-length v4, v3
 
-    const/4 v4, 0x2
+    const/4 v5, 0x2
 
-    const/16 v5, 0x190
+    const/16 v6, 0x190
 
-    const/4 v6, 0x0
-
-    if-ge v3, v4, :cond_2b
+    if-ge v4, v5, :cond_2b
 
     const-string p0, "Bad request"
 
-    invoke-static {p1, v5, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    invoke-static {p1, v6, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
     :try_end_27
-    .catchall {:try_start_15 .. :try_end_27} :catchall_1a6
+    .catch Ljava/net/SocketTimeoutException; {:try_start_16 .. :try_end_27} :catch_1d8
+    .catchall {:try_start_16 .. :try_end_27} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 95
+    .line 102
     return-void
 
-    .line 96
+    .line 103
     :cond_2b
-    const/4 v3, 0x0
+    const/4 v4, 0x0
 
     :try_start_2c
-    aget-object v4, v2, v3
+    aget-object v5, v3, v4
 
     const/4 v7, 0x1
 
-    aget-object v2, v2, v7
+    aget-object v3, v3, v7
 
-    .line 97
+    .line 104
     new-instance v8, Ljava/util/HashMap;
 
     invoke-direct {v8}, Ljava/util/HashMap;-><init>()V
 
-    .line 98
+    .line 105
     const/4 v9, 0x0
 
     :goto_37
@@ -1031,23 +1046,24 @@
 
     if-ge v9, v10, :cond_72
 
-    .line 99
+    .line 106
     invoke-static {v1}, Lrk/mcp/McpHttpServer;->readLine(Ljava/io/InputStream;)Ljava/lang/String;
 
     move-result-object v10
     :try_end_3f
-    .catchall {:try_start_2c .. :try_end_3f} :catchall_1a6
+    .catch Ljava/net/SocketTimeoutException; {:try_start_2c .. :try_end_3f} :catch_1d8
+    .catchall {:try_start_2c .. :try_end_3f} :catchall_1ab
 
-    .line 100
+    .line 107
     if-nez v10, :cond_45
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 100
+    .line 107
     return-void
 
-    .line 101
+    .line 108
     :cond_45
     :try_start_45
     invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
@@ -1058,7 +1074,7 @@
 
     goto :goto_72
 
-    .line 102
+    .line 109
     :cond_4c
     const/16 v11, 0x3a
 
@@ -1066,10 +1082,10 @@
 
     move-result v11
 
-    .line 103
+    .line 110
     if-lez v11, :cond_6f
 
-    invoke-virtual {v10, v3, v11}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {v10, v4, v11}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v12
 
@@ -1095,28 +1111,34 @@
 
     invoke-interface {v8, v12, v10}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 98
+    .line 105
     :cond_6f
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_37
 
-    .line 105
+    .line 112
     :cond_72
     :goto_72
+    const/16 v9, 0x1f40
+
+    invoke-virtual {p1, v9}, Ljava/net/Socket;->setSoTimeout(I)V
+
+    .line 113
     nop
 
-    .line 106
+    .line 114
     invoke-interface {v8, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v9
-    :try_end_77
-    .catchall {:try_start_45 .. :try_end_77} :catchall_1a6
+    :try_end_7c
+    .catch Ljava/net/SocketTimeoutException; {:try_start_45 .. :try_end_7c} :catch_1d8
+    .catchall {:try_start_45 .. :try_end_7c} :catchall_1ab
 
-    if-eqz v9, :cond_8e
+    if-eqz v9, :cond_93
 
-    .line 107
-    :try_start_79
+    .line 115
+    :try_start_7e
     invoke-interface {v8, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
@@ -1126,106 +1148,110 @@
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v0
-    :try_end_83
-    .catch Ljava/lang/NumberFormatException; {:try_start_79 .. :try_end_83} :catch_84
-    .catchall {:try_start_79 .. :try_end_83} :catchall_1a6
+    :try_end_88
+    .catch Ljava/lang/NumberFormatException; {:try_start_7e .. :try_end_88} :catch_89
+    .catch Ljava/net/SocketTimeoutException; {:try_start_7e .. :try_end_88} :catch_1d8
+    .catchall {:try_start_7e .. :try_end_88} :catchall_1ab
 
-    goto :goto_8f
+    goto :goto_94
 
-    :catch_84
+    :catch_89
     move-exception p0
 
-    :try_start_85
+    :try_start_8a
     const-string p0, "Bad length"
 
-    invoke-static {p1, v5, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_8a
-    .catchall {:try_start_85 .. :try_end_8a} :catchall_1a6
+    invoke-static {p1, v6, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_8f
+    .catch Ljava/net/SocketTimeoutException; {:try_start_8a .. :try_end_8f} :catch_1d8
+    .catchall {:try_start_8a .. :try_end_8f} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 107
+    .line 115
     return-void
 
-    .line 106
-    :cond_8e
+    .line 114
+    :cond_93
     const/4 v0, 0x0
 
-    .line 109
-    :goto_8f
-    :try_start_8f
-    const-string v5, "transfer-encoding"
+    .line 117
+    :goto_94
+    :try_start_94
+    const-string v6, "transfer-encoding"
 
-    invoke-interface {v8, v5}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    invoke-interface {v8, v6}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
-    move-result v5
+    move-result v6
 
-    if-eqz v5, :cond_a2
+    if-eqz v6, :cond_a7
 
     const-string p0, "Length required"
 
     const/16 v0, 0x19b
 
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_9e
-    .catchall {:try_start_8f .. :try_end_9e} :catchall_1a6
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_a3
+    .catch Ljava/net/SocketTimeoutException; {:try_start_94 .. :try_end_a3} :catch_1d8
+    .catchall {:try_start_94 .. :try_end_a3} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 109
+    .line 117
     return-void
-
-    .line 110
-    :cond_a2
-    if-ltz v0, :cond_19b
-
-    const/high16 v5, 0x40000
-
-    if-le v0, v5, :cond_aa
-
-    goto/16 :goto_19b
-
-    .line 111
-    :cond_aa
-    :try_start_aa
-    new-array v5, v0, [B
-
-    .line 112
-    const/4 v9, 0x0
-
-    :goto_ad
-    if-ge v9, v0, :cond_bd
-
-    .line 113
-    sub-int v10, v0, v9
-
-    invoke-virtual {v1, v5, v9, v10}, Ljava/io/InputStream;->read([BII)I
-
-    move-result v10
-    :try_end_b5
-    .catchall {:try_start_aa .. :try_end_b5} :catchall_1a6
-
-    .line 114
-    if-gez v10, :cond_bb
-
-    .line 138
-    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
-
-    .line 114
-    return-void
-
-    .line 115
-    :cond_bb
-    add-int/2addr v9, v10
-
-    .line 116
-    goto :goto_ad
 
     .line 118
-    :cond_bd
-    :try_start_bd
+    :cond_a7
+    if-ltz v0, :cond_1a0
+
+    const/high16 v6, 0x40000
+
+    if-le v0, v6, :cond_af
+
+    goto/16 :goto_1a0
+
+    .line 119
+    :cond_af
+    :try_start_af
+    new-array v6, v0, [B
+
+    .line 120
+    const/4 v9, 0x0
+
+    :goto_b2
+    if-ge v9, v0, :cond_c2
+
+    .line 121
+    sub-int v10, v0, v9
+
+    invoke-virtual {v1, v6, v9, v10}, Ljava/io/InputStream;->read([BII)I
+
+    move-result v10
+    :try_end_ba
+    .catch Ljava/net/SocketTimeoutException; {:try_start_af .. :try_end_ba} :catch_1d8
+    .catchall {:try_start_af .. :try_end_ba} :catchall_1ab
+
+    .line 122
+    if-gez v10, :cond_c0
+
+    .line 152
+    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
+
+    .line 122
+    return-void
+
+    .line 123
+    :cond_c0
+    add-int/2addr v9, v10
+
+    .line 124
+    goto :goto_b2
+
+    .line 126
+    :cond_c2
+    :try_start_c2
     const-string v0, "host"
 
     invoke-interface {v8, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1234,8 +1260,8 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 119
-    if-eqz v0, :cond_d8
+    .line 127
+    if-eqz v0, :cond_dd
 
     const-string v1, "127.0.0.1:47822"
 
@@ -1243,7 +1269,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_d7
+    if-nez v1, :cond_dc
 
     const-string v1, "localhost:47822"
 
@@ -1251,78 +1277,79 @@
 
     move-result v0
 
-    if-eqz v0, :cond_d8
+    if-eqz v0, :cond_dd
 
-    :cond_d7
-    goto :goto_d9
+    :cond_dc
+    goto :goto_de
 
-    :cond_d8
+    :cond_dd
     const/4 v7, 0x0
 
-    .line 120
-    :goto_d9
+    .line 128
+    :goto_de
     const-string v0, "origin"
 
     invoke-interface {v8, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_190
+    if-nez v0, :cond_195
 
-    if-nez v7, :cond_e5
+    if-nez v7, :cond_ea
 
-    goto/16 :goto_190
+    goto/16 :goto_195
 
-    .line 121
-    :cond_e5
+    .line 129
+    :cond_ea
     const/16 v0, 0x3f
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->indexOf(I)I
+    invoke-virtual {v3, v0}, Ljava/lang/String;->indexOf(I)I
 
     move-result v0
 
-    .line 122
-    if-ltz v0, :cond_f1
+    .line 130
+    if-ltz v0, :cond_f6
 
-    invoke-virtual {v2, v3, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {v3, v4, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    .line 123
-    :cond_f1
+    .line 131
+    :cond_f6
     const-string v0, "/mcp"
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_10c
+    if-nez v0, :cond_111
 
     const-string v0, "/mcp/"
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_10c
+    if-nez v0, :cond_111
 
     const-string p0, "Not found"
 
     const/16 v0, 0x194
 
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_108
-    .catchall {:try_start_bd .. :try_end_108} :catchall_1a6
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_10d
+    .catch Ljava/net/SocketTimeoutException; {:try_start_c2 .. :try_end_10d} :catch_1d8
+    .catchall {:try_start_c2 .. :try_end_10d} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 123
+    .line 131
     return-void
 
-    .line 124
-    :cond_10c
-    :try_start_10c
+    .line 132
+    :cond_111
+    :try_start_111
     const-string v0, "authorization"
 
     invoke-interface {v8, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1331,22 +1358,22 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 125
+    .line 133
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Bearer "
+    const-string v3, "Bearer "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
     invoke-static {p0}, Lrk/mcp/McpSettings;->token(Landroid/content/Context;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
@@ -1354,18 +1381,18 @@
 
     move-result-object v1
 
-    .line 126
-    if-eqz v0, :cond_183
+    .line 134
+    if-eqz v0, :cond_188
 
-    sget-object v2, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
+    sget-object v3, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
 
-    invoke-virtual {v0, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    invoke-virtual {v0, v3}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
     move-result-object v0
 
-    sget-object v2, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
+    sget-object v3, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    invoke-virtual {v1, v3}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
     move-result-object v1
 
@@ -1373,42 +1400,43 @@
 
     move-result v0
 
-    if-nez v0, :cond_140
+    if-nez v0, :cond_145
 
-    goto :goto_183
+    goto :goto_188
 
-    .line 130
-    :cond_140
+    .line 138
+    :cond_145
     invoke-static {p0}, Lrk/mcp/McpSettings;->enabled(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-nez v0, :cond_151
+    if-nez v0, :cond_156
 
     const-string p0, "The MCP server is switched off."
 
     const/16 v0, 0x1f7
 
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_14d
-    .catchall {:try_start_10c .. :try_end_14d} :catchall_1a6
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_152
+    .catch Ljava/net/SocketTimeoutException; {:try_start_111 .. :try_end_152} :catch_1d8
+    .catchall {:try_start_111 .. :try_end_152} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 130
+    .line 138
     return-void
 
-    .line 131
-    :cond_151
-    :try_start_151
+    .line 139
+    :cond_156
+    :try_start_156
     const-string v0, "POST"
 
-    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_166
+    if-nez v0, :cond_16b
 
     const-string p0, "Allow: POST"
 
@@ -1417,52 +1445,53 @@
     const/16 v1, 0x195
 
     invoke-static {p1, v1, p0, v0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_162
-    .catchall {:try_start_151 .. :try_end_162} :catchall_1a6
+    :try_end_167
+    .catch Ljava/net/SocketTimeoutException; {:try_start_156 .. :try_end_167} :catch_1d8
+    .catchall {:try_start_156 .. :try_end_167} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 131
+    .line 139
     return-void
 
-    .line 132
-    :cond_166
-    :try_start_166
+    .line 140
+    :cond_16b
+    :try_start_16b
     new-instance v0, Ljava/lang/String;
 
     sget-object v1, Lrk/mcp/McpHttpServer;->UTF8:Ljava/nio/charset/Charset;
 
-    invoke-direct {v0, v5, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+    invoke-direct {v0, v6, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
     invoke-static {p0, v0}, Lrk/mcp/McpHttpServer;->handle(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 133
-    if-nez p0, :cond_17b
+    .line 141
+    if-nez p0, :cond_180
 
     const-string p0, ""
 
     const/16 v0, 0xca
 
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_1ae
+    goto :goto_1e6
 
-    .line 134
-    :cond_17b
+    .line 142
+    :cond_180
     const-string v0, "Content-Type: application/json; charset=utf-8"
 
     const/16 v1, 0xc8
 
     invoke-static {p1, v1, v0, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_1ae
+    goto :goto_1e6
 
-    .line 127
-    :cond_183
-    :goto_183
+    .line 135
+    :cond_188
+    :goto_188
     const-string p0, "WWW-Authenticate: Bearer realm=\"RK Note\""
 
     const-string v0, "The token is wrong. Copy it again from the RK Note settings."
@@ -1470,93 +1499,162 @@
     const/16 v1, 0x191
 
     invoke-static {p1, v1, p0, v0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_18c
-    .catchall {:try_start_166 .. :try_end_18c} :catchall_1a6
+    :try_end_191
+    .catch Ljava/net/SocketTimeoutException; {:try_start_16b .. :try_end_191} :catch_1d8
+    .catchall {:try_start_16b .. :try_end_191} :catchall_1ab
 
-    .line 138
+    .line 152
+    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
+
+    .line 136
+    return-void
+
+    .line 128
+    :cond_195
+    :goto_195
+    :try_start_195
+    const-string p0, "Forbidden"
+
+    const/16 v0, 0x193
+
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_19c
+    .catch Ljava/net/SocketTimeoutException; {:try_start_195 .. :try_end_19c} :catch_1d8
+    .catchall {:try_start_195 .. :try_end_19c} :catchall_1ab
+
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
     .line 128
     return-void
 
-    .line 120
-    :cond_190
-    :goto_190
-    :try_start_190
-    const-string p0, "Forbidden"
-
-    const/16 v0, 0x193
-
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_197
-    .catchall {:try_start_190 .. :try_end_197} :catchall_1a6
-
-    .line 138
-    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
-
-    .line 120
-    return-void
-
-    .line 110
-    :cond_19b
-    :goto_19b
-    :try_start_19b
+    .line 118
+    :cond_1a0
+    :goto_1a0
+    :try_start_1a0
     const-string p0, "Too large"
 
     const/16 v0, 0x19d
 
-    invoke-static {p1, v0, v6, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
-    :try_end_1a2
-    .catchall {:try_start_19b .. :try_end_1a2} :catchall_1a6
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_1a7
+    .catch Ljava/net/SocketTimeoutException; {:try_start_1a0 .. :try_end_1a7} :catch_1d8
+    .catchall {:try_start_1a0 .. :try_end_1a7} :catchall_1ab
 
-    .line 138
+    .line 152
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 110
+    .line 118
     return-void
 
-    .line 135
-    :catchall_1a6
+    .line 146
+    :catchall_1ab
     move-exception p0
 
-    .line 136
-    :try_start_1a7
+    .line 147
+    :try_start_1ac
     const-string v0, "RKMcp"
 
     const-string v1, "request"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_1ae
-    .catchall {:try_start_1a7 .. :try_end_1ae} :catchall_1b3
+    :try_end_1b3
+    .catchall {:try_start_1ac .. :try_end_1b3} :catchall_1d6
 
-    .line 138
-    :goto_1ae
-    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
+    .line 150
+    :try_start_1b3
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    .line 139
-    nop
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 140
-    return-void
+    const-string v1, "RK Note could not answer: "
 
-    .line 138
-    :catchall_1b3
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const/16 v0, 0x1f4
+
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_1d3
+    .catchall {:try_start_1b3 .. :try_end_1d3} :catchall_1d4
+
+    goto :goto_1e6
+
+    :catchall_1d4
     move-exception p0
 
+    goto :goto_1e6
+
+    .line 152
+    :catchall_1d6
+    move-exception p0
+
+    goto :goto_1e1
+
+    .line 143
+    :catch_1d8
+    move-exception p0
+
+    .line 145
+    :try_start_1d9
+    const-string p0, "The request was not sent in time."
+
+    const/16 v0, 0x198
+
+    invoke-static {p1, v0, v2, p0}, Lrk/mcp/McpHttpServer;->reply(Ljava/net/Socket;ILjava/lang/String;Ljava/lang/String;)V
+    :try_end_1e0
+    .catch Ljava/io/IOException; {:try_start_1d9 .. :try_end_1e0} :catch_1e5
+    .catchall {:try_start_1d9 .. :try_end_1e0} :catchall_1d6
+
+    goto :goto_1e6
+
+    .line 152
+    :goto_1e1
     invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
 
-    .line 139
+    .line 153
     throw p0
+
+    .line 145
+    :catch_1e5
+    move-exception p0
+
+    .line 152
+    :goto_1e6
+    invoke-static {p1}, Lrk/mcp/McpHttpServer;->close(Ljava/net/Socket;)V
+
+    .line 153
+    nop
+
+    .line 154
+    return-void
 .end method
 
 .method static declared-synchronized start(Landroid/content/Context;)V
-    .registers 8
+    .registers 7
 
     const-class v0, Lrk/mcp/McpHttpServer;
 
     monitor-enter v0
 
-    .line 43
+    .line 47
     :try_start_3
     invoke-static {}, Lrk/mcp/McpHttpServer;->running()Z
 
@@ -1570,48 +1668,48 @@
 
     return-void
 
-    .line 45
+    .line 49
     :cond_b
     :try_start_b
     new-instance v1, Ljava/net/ServerSocket;
 
     invoke-direct {v1}, Ljava/net/ServerSocket;-><init>()V
 
-    .line 46
+    .line 50
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/net/ServerSocket;->setReuseAddress(Z)V
 
-    .line 47
+    .line 51
     new-instance v3, Ljava/net/InetSocketAddress;
 
     const/4 v4, 0x4
 
-    new-array v5, v4, [B
+    new-array v4, v4, [B
 
-    fill-array-data v5, :array_70
+    fill-array-data v4, :array_70
 
-    invoke-static {v5}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+    invoke-static {v4}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
 
-    move-result-object v5
+    move-result-object v4
 
-    const v6, 0xbace
+    const v5, 0xbace
 
-    invoke-direct {v3, v5, v6}, Ljava/net/InetSocketAddress;-><init>(Ljava/net/InetAddress;I)V
+    invoke-direct {v3, v4, v5}, Ljava/net/InetSocketAddress;-><init>(Ljava/net/InetAddress;I)V
 
-    const/16 v5, 0x8
+    const/16 v4, 0x8
 
-    invoke-virtual {v1, v3, v5}, Ljava/net/ServerSocket;->bind(Ljava/net/SocketAddress;I)V
+    invoke-virtual {v1, v3, v4}, Ljava/net/ServerSocket;->bind(Ljava/net/SocketAddress;I)V
 
-    .line 48
+    .line 52
     sput-object v1, Lrk/mcp/McpHttpServer;->socket:Ljava/net/ServerSocket;
 
-    .line 49
+    .line 53
     const/4 v3, 0x0
 
     sput-object v3, Lrk/mcp/McpHttpServer;->error:Ljava/lang/String;
 
-    .line 50
+    .line 56
     new-instance v3, Lrk/mcp/McpHttpServer$1;
 
     invoke-direct {v3}, Lrk/mcp/McpHttpServer$1;-><init>()V
@@ -1622,7 +1720,7 @@
 
     sput-object v3, Lrk/mcp/McpHttpServer;->pool:Ljava/util/concurrent/ExecutorService;
 
-    .line 57
+    .line 63
     new-instance v3, Ljava/lang/Thread;
 
     new-instance v4, Lrk/mcp/McpHttpServer$2;
@@ -1633,23 +1731,23 @@
 
     invoke-direct {v3, v4, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 73
+    .line 79
     invoke-virtual {v3, v2}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 74
+    .line 80
     invoke-virtual {v3}, Ljava/lang/Thread;->start()V
     :try_end_4d
     .catch Ljava/io/IOException; {:try_start_b .. :try_end_4d} :catch_4e
     .catchall {:try_start_b .. :try_end_4d} :catchall_6d
 
-    .line 78
+    .line 84
     goto :goto_6b
 
-    .line 75
+    .line 81
     :catch_4e
     move-exception p0
 
-    .line 76
+    .line 82
     :try_start_4f
     invoke-virtual {p0}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
 
@@ -1675,7 +1773,7 @@
     :goto_62
     sput-object v1, Lrk/mcp/McpHttpServer;->error:Ljava/lang/String;
 
-    .line 77
+    .line 83
     const-string v1, "RKMcp"
 
     const-string v2, "Could not listen on port 47822"
@@ -1684,13 +1782,13 @@
     :try_end_6b
     .catchall {:try_start_4f .. :try_end_6b} :catchall_6d
 
-    .line 79
+    .line 85
     :goto_6b
     monitor-exit v0
 
     return-void
 
-    .line 42
+    .line 46
     :catchall_6d
     move-exception p0
 
@@ -1717,7 +1815,7 @@
 
     monitor-enter v0
 
-    .line 82
+    .line 88
     :try_start_3
     sget-object v1, Lrk/mcp/McpHttpServer;->socket:Ljava/net/ServerSocket;
     :try_end_5
@@ -1744,7 +1842,7 @@
     :try_start_f
     sput-object v2, Lrk/mcp/McpHttpServer;->socket:Ljava/net/ServerSocket;
 
-    .line 83
+    .line 89
     :cond_11
     sget-object v1, Lrk/mcp/McpHttpServer;->pool:Ljava/util/concurrent/ExecutorService;
 
@@ -1758,13 +1856,13 @@
     :try_end_1c
     .catchall {:try_start_f .. :try_end_1c} :catchall_1e
 
-    .line 84
+    .line 90
     :cond_1c
     monitor-exit v0
 
     return-void
 
-    .line 81
+    .line 87
     :catchall_1e
     move-exception v1
 
